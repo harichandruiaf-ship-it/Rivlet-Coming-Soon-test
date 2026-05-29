@@ -1155,7 +1155,7 @@
     .brand{gap:0}
     .brand-wordmark{margin-left:-12px}
     .brand-mark{width:42px;height:42px}
-    .brand-wordmark{height:38px;max-width:min(165px, 50vw)}
+    .brand-wordmark{height:46px;max-width:min(190px, 58vw)}
     .nav-right{gap:6px}
     .nav-right .pill{
       order:1;
