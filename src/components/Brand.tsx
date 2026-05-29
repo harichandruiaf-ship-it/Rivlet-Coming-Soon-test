@@ -16,8 +16,8 @@ export function Brand() {
       }}
       aria-label="Rivlet: return to top"
     >
-      <div className="brand-mark" style={{ backgroundSize: "contain" }} />
-      <div className="brand-text">Rivlet</div>
+      <img src="/favicon.svg" alt="" className="brand-mark" width={56} height={56} decoding="async" />
+      <img src="/Name.svg" alt="Rivlet" className="brand-wordmark" decoding="async" />
     </a>
   );
 }

@@ -61,9 +61,10 @@
   /* ---------- Nav ---------- */
   .nav-spacer{flex-shrink:0;width:100%;pointer-events:none}
   nav.top{
-    padding:max(12px, env(safe-area-inset-top)) var(--page-pad-lg) clamp(14px, 3vw, 18px);
+    padding:max(14px, env(safe-area-inset-top)) var(--page-pad-lg) clamp(16px, 3.2vw, 22px);
     display:flex;align-items:center;justify-content:space-between;
-    max-width:80rem;margin:0 auto;gap:12px;
+    max-width:80rem;margin:0 auto;gap:16px;
+    min-height:64px;
   }
   /* Fixed bar for first ~70% of scroll depth (see Nav.tsx); then returns to document flow */
   nav.top.nav--pinned{
@@ -71,17 +72,36 @@
     max-width:none;width:100%;margin:0;
     background:var(--bg);
   }
-  .brand{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:1}
-  .brand-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .brand-mark{
-    width:22px;height:22px;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, var(--linen) 0%, var(--linen) 35%, var(--ink) 36%, var(--ink) 100%);
-    border:1.5px solid var(--ink);
-    box-shadow:0 0 0 0 rgba(196,150,58,.0), 0 0 14px rgba(196,150,58,.0);
-    transition:box-shadow .4s ease;
+  .brand{
+    display:flex;align-items:center;gap:0;
+    flex-shrink:0;
+    min-width:0;
   }
-  .brand:hover .brand-mark{box-shadow:0 0 0 1px rgba(196,150,58,.2), 0 0 14px rgba(196,150,58,.45)}
-  .brand-text{font-size:clamp(16px, 3.8vw, 18px);font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+  .brand-mark{
+    width:clamp(44px, 9vw, 56px);
+    height:clamp(44px, 9vw, 56px);
+    flex-shrink:0;
+    display:block;
+    object-fit:contain;
+    transition:filter .35s ease, opacity .25s ease;
+  }
+  .brand-wordmark{
+    height:clamp(40px, 8.5vw, 58px);
+    width:auto;
+    max-width:none;
+    min-width:0;
+    flex-shrink:0;
+    margin-left:-16px;
+    display:block;
+    object-fit:contain;
+    object-position:left center;
+    color:var(--ink);
+    transition:opacity .25s ease, filter .35s ease;
+  }
+  .brand:hover .brand-mark{
+    filter:drop-shadow(0 0 8px rgba(196,150,58,.4));
+  }
+  .brand:hover .brand-wordmark{opacity:.88}
 
   .nav-links{display:none;align-items:center;gap:30px}
   @media (min-width:880px){ .nav-links{display:flex} }
@@ -1131,9 +1151,11 @@
       padding-right:max(calc(var(--page-pad-lg) + 4px), env(safe-area-inset-right));
       gap:8px;
     }
-    .brand{gap:8px}
-    .brand-mark{width:20px;height:20px}
-    .brand-text{font-size:clamp(15px, 3.4vw, 17px)}
+    nav.top{min-height:56px}
+    .brand{gap:0}
+    .brand-wordmark{margin-left:-12px}
+    .brand-mark{width:42px;height:42px}
+    .brand-wordmark{height:38px;max-width:min(165px, 50vw)}
     .nav-right{gap:6px}
     .nav-right .pill{
       order:1;

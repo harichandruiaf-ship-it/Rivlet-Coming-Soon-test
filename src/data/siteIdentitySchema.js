@@ -17,7 +17,7 @@ export function buildSiteIdentityJsonLd() {
         url: homeUrl,
         logo: {
             "@type": "ImageObject",
-            url: `${SITE_ORIGIN}/logo.png`,
+            url: `${SITE_ORIGIN}/favicon.svg`,
         },
         image: `${SITE_ORIGIN}/og-image.jpg`,
         description: "Rivlet is a premium Indian-crafted activewear, sportswear, athleisure and easy wear brand. Born in Madurai, Tamil Nadu. Manufactured in India to global standards. Built without compromise.",
@@ -64,7 +64,7 @@ export function buildSiteIdentityJsonLd() {
         name: "Rivlet",
         alternateName: ["Rivlet Activewear", "Rivlet India"],
         description: "Premium Indian activewear, sportswear, athleisure and easy wear brand. Six proprietary fabric technologies. Built without compromise.",
-        logo: `${SITE_ORIGIN}/logo.png`,
+        logo: `${SITE_ORIGIN}/favicon.svg`,
         url: homeUrl,
         slogan: "Move like water. Feel like air.",
     };
